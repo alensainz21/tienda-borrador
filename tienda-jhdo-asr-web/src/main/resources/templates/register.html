@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Crear cuenta')}"></head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar('register')}"></nav>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-body p-4">
+                    <div class="text-center mb-4">
+                        <i class="bi bi-person-plus-fill fs-1 text-primary"></i>
+                        <h2 class="fw-bold mt-2">Crear cuenta</h2>
+                        <p class="text-muted">Únete a nuestra tienda y disfruta de todas las ventajas</p>
+                    </div>
+
+                    <!-- Error global -->
+                    <div th:if="${errorGlobal}" class="alert alert-danger">
+                        <i class="bi bi-exclamation-triangle-fill me-1"></i>
+                        <span th:text="${errorGlobal}"></span>
+                    </div>
+
+                    <form th:action="@{/register}" th:object="${registroDto}" method="post">
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="nombre" class="form-label fw-semibold">Nombre *</label>
+                                <input type="text" id="nombre" th:field="*{nombre}"
+                                       class="form-control" th:classappend="${#fields.hasErrors('nombre')} ? 'is-invalid'">
+                                <div class="invalid-feedback" th:errors="*{nombre}"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="apellidos" class="form-label fw-semibold">Apellidos *</label>
+                                <input type="text" id="apellidos" th:field="*{apellidos}"
+                                       class="form-control" th:classappend="${#fields.hasErrors('apellidos')} ? 'is-invalid'">
+                                <div class="invalid-feedback" th:errors="*{apellidos}"></div>
+                            </div>
+                            <div class="col-12">
+                                <label for="email" class="form-label fw-semibold">Correo electrónico *</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                                    <input type="email" id="email" th:field="*{email}"
+                                           class="form-control" th:classappend="${#fields.hasErrors('email')} ? 'is-invalid'"
+                                           placeholder="tu@email.com">
+                                    <div class="invalid-feedback" th:errors="*{email}"></div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="telefono" class="form-label fw-semibold">Teléfono</label>
+                                <input type="tel" id="telefono" th:field="*{telefono}"
+                                       class="form-control" th:classappend="${#fields.hasErrors('telefono')} ? 'is-invalid'"
+                                       placeholder="Opcional">
+                                <div class="invalid-feedback" th:errors="*{telefono}"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="fechaNacimiento" class="form-label fw-semibold">Fecha de nacimiento</label>
+                                <input type="date" id="fechaNacimiento" th:field="*{fechaNacimiento}"
+                                       class="form-control" th:classappend="${#fields.hasErrors('fechaNacimiento')} ? 'is-invalid'">
+                                <div class="invalid-feedback" th:errors="*{fechaNacimiento}"></div>
+                            </div>
+                            <div class="col-12">
+                                <label for="password" class="form-label fw-semibold">Contraseña *</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                                    <input type="password" id="password" th:field="*{password}"
+                                           class="form-control" th:classappend="${#fields.hasErrors('password')} ? 'is-invalid'"
+                                           placeholder="Mínimo 6 caracteres">
+                                    <div class="invalid-feedback" th:errors="*{password}"></div>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="aceptaCondiciones"
+                                           th:field="*{aceptaCondiciones}"
+                                           th:classappend="${#fields.hasErrors('aceptaCondiciones')} ? 'is-invalid'">
+                                    <label class="form-check-label" for="aceptaCondiciones">
+                                        Acepto los <a th:href="@{/terms}" target="_blank">términos y condiciones</a> de uso *
+                                    </label>
+                                    <div class="invalid-feedback" th:errors="*{aceptaCondiciones}"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-person-check me-1"></i> Crear cuenta
+                            </button>
+                        </div>
+                    </form>
+
+                    <hr class="my-4">
+                    <p class="text-center mb-0">
+                        ¿Ya tienes cuenta?
+                        <a th:href="@{/login}" class="text-decoration-none fw-semibold">Inicia sesión</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>

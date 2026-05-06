@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Mi perfil')}"></head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar('perfil')}"></nav>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center gap-3 mb-4">
+                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center"
+                             style="width:64px;height:64px;font-size:1.8rem;">
+                            <i class="bi bi-person-fill"></i>
+                        </div>
+                        <div>
+                            <h2 class="fw-bold mb-0" th:text="${usuario.nombre + ' ' + usuario.apellidos}">Nombre</h2>
+                            <span class="text-muted" th:text="${usuario.email}">email</span>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <dl class="row mt-3">
+                        <dt class="col-sm-4 text-muted">Nombre</dt>
+                        <dd class="col-sm-8" th:text="${usuario.nombre}">-</dd>
+
+                        <dt class="col-sm-4 text-muted">Apellidos</dt>
+                        <dd class="col-sm-8" th:text="${usuario.apellidos}">-</dd>
+
+                        <dt class="col-sm-4 text-muted">Correo electrónico</dt>
+                        <dd class="col-sm-8" th:text="${usuario.email}">-</dd>
+
+                        <dt class="col-sm-4 text-muted">Teléfono</dt>
+                        <dd class="col-sm-8" th:text="${usuario.telefono != null ? usuario.telefono : 'No indicado'}">-</dd>
+
+                        <dt class="col-sm-4 text-muted">Fecha de nacimiento</dt>
+                        <dd class="col-sm-8"
+                            th:text="${usuario.fechaNacimiento != null ? #temporals.format(usuario.fechaNacimiento, 'dd/MM/yyyy') : 'No indicada'}">-</dd>
+
+                        <dt class="col-sm-4 text-muted">Miembro desde</dt>
+                        <dd class="col-sm-8"
+                            th:text="${#temporals.format(usuario.fechaRegistro, 'dd/MM/yyyy HH:mm')}">-</dd>
+
+                        <dt class="col-sm-4 text-muted">Roles</dt>
+                        <dd class="col-sm-8">
+                            <span th:each="rol : ${usuario.roles}"
+                                  class="badge bg-primary me-1"
+                                  th:text="${rol.descripcion}">Rol</span>
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>

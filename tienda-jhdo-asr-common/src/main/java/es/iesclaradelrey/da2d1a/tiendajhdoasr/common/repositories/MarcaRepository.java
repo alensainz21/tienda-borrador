@@ -1,0 +1,7 @@
+package es.iesclaradelrey.da2d1a.tiendajhdoasr.common.repositories;
+
+import es.iesclaradelrey.da2d1a.tiendajhdoasr.common.entities.Marca;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface MarcaRepository extends JpaRepository<Marca, Long> {
+}
